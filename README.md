@@ -1,6 +1,6 @@
 # Nikhil Bansal, AI engineering portfolio
 
-Live site: https://nikhilbansal28.github.io/ai/
+Live site: https://nikhilbansal28.github.io/AI-Engineer-Portfolio/
 
 A single-page portfolio focused on Generative AI and agentic systems, led by [Sherlog](https://github.com/NikhilBansal28/Sherlog-Agentic-Incident-Investigator), a multi-agent incident investigator, and [Deskbell](https://github.com/NikhilBansal28/Deskbell-Streaming-Voice-AI-Agent), a streaming voice AI front desk.
 
@@ -9,7 +9,7 @@ A single-page portfolio focused on Generative AI and agentic systems, led by [Sh
 Plain HTML, CSS, and JavaScript. There is no framework, no build step, and no external requests, so it runs the same from a local file or any static host.
 
 ```
-ai/
+AI-Engineer-Portfolio/
 ├── index.html            # All page content
 ├── assets/css/site.css   # Design tokens, layout, light and dark themes
 ├── assets/js/site.js     # Navigation, scroll reveal, theme toggle, copy email
