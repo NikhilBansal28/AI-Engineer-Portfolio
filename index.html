@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nikhil Bansal | AI Engineer, Generative AI and Agentic Systems</title>
+<meta name="description" content="Software Engineer building Generative AI and agentic systems: multi-agent workflows with LangGraph, tool use over MCP, guardrails, evaluations, and the FastAPI services behind them.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nikhilbansal28.github.io/ai/">
+<meta property="og:title" content="Nikhil Bansal | AI Engineer, Generative AI and Agentic Systems">
+<meta property="og:description" content="Multi-agent workflows, tool use over MCP, guardrails, evaluations, and the backend services behind them.">
+<meta property="og:image" content="https://nikhilbansal28.github.io/ai/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nikhilbansal28.github.io/ai/assets/img/og.png">
+<meta name="theme-color" content="#f6f3ec">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%234338ca'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='700' text-anchor='middle' fill='%23ffffff'>N</text></svg>">
+<script>
+  // Apply a saved theme before first paint. Light is the default.
+  try { if (localStorage.getItem('theme') === 'dark') { document.documentElement.setAttribute('data-theme', 'dark'); } } catch (e) {}
+</script>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="#top" aria-label="Nikhil Bansal, home">
+      <span class="brand__mark" aria-hidden="true">N</span>
+      <span class="brand__name">Nikhil Bansal</span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Sections">
+      <a href="#sherlog">Sherlog</a>
+      <a href="#build">What I build</a>
+      <a href="#projects">Projects</a>
+      <a href="#stack">Stack</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav__act">
+      <button class="theme" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch theme">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.9 1.9M17.2 17.2l1.9 1.9M19.1 4.9l-1.9 1.9M6.8 17.2l-1.9 1.9"/></svg>
+      </button>
+      <a class="btn btn--ink btn--sm" href="https://github.com/NikhilBansal28" target="_blank" rel="noopener">GitHub</a>
+      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<span id="top"></span>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="tagline reveal"><span class="dot-live" aria-hidden="true"></span>AI Engineer · Generative AI · Agentic Systems</p>
+      <h1 class="hero__title reveal">I build AI agents that plan, use tools, and <em>prove</em> their answers.</h1>
+      <p class="hero__lede reveal">
+        I'm Nikhil Bansal, a software engineer working on Generative AI. I design multi-agent workflows with
+        LangGraph, give them tools over the Model Context Protocol, hold their output to evidence with
+        guardrails, and measure whether they actually work.
+      </p>
+      <div class="hero__cta reveal">
+        <a class="btn btn--accent" href="#sherlog">See the flagship project</a>
+        <a class="btn btn--line" href="https://github.com/NikhilBansal28/Sherlog-Agentic-Incident-Investigator" target="_blank" rel="noopener">View the code</a>
+        <button class="btn btn--text" id="copyEmail" type="button" data-email="er.nikhilbansal21@gmail.com"><span id="copyEmailLabel">Copy email</span></button>
+      </div>
+    </div>
+
+    <figure class="flow reveal" aria-label="Diagram of the Sherlog agent workflow">
+      <figcaption class="flow__cap"><span>agent graph</span><span>Sherlog, team mode</span></figcaption>
+      <svg class="flow__svg" viewBox="0 0 520 470" role="img" aria-label="A problem description goes to triage, then a lead agent plans three hypotheses. Three investigators test them in parallel with tools. The lead writes a report, guardrails check it against the evidence, a reviewer challenges it, and a human approves the fix.">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 0 10 5 0 10z" class="flow__arrow"/>
+          </marker>
+        </defs>
+
+        <!-- edges -->
+        <g class="flow__edges" fill="none">
+          <path class="e e1" d="M260 46 V72" marker-end="url(#arr)"/>
+          <path class="e e2" d="M260 108 V134" marker-end="url(#arr)"/>
+          <path class="e e3" d="M260 170 C260 192 92 186 92 212" marker-end="url(#arr)"/>
+          <path class="e e3" d="M260 170 V212" marker-end="url(#arr)"/>
+          <path class="e e3" d="M260 170 C260 192 428 186 428 212" marker-end="url(#arr)"/>
+          <path class="e e4" d="M92 252 C92 280 260 270 260 296" marker-end="url(#arr)"/>
+          <path class="e e4" d="M260 252 V296" marker-end="url(#arr)"/>
+          <path class="e e4" d="M428 252 C428 280 260 270 260 296" marker-end="url(#arr)"/>
+          <path class="e e5" d="M260 332 V358" marker-end="url(#arr)"/>
+          <path class="e e6" d="M176 378 H140" marker-end="url(#arr)"/>
+          <path class="e e6" d="M344 378 H380" marker-end="url(#arr)"/>
+          <path class="e e7" d="M260 398 V424" marker-end="url(#arr)"/>
+        </g>
+
+        <!-- nodes -->
+        <g class="flow__nodes">
+          <g class="n n--in"><rect x="150" y="10" width="220" height="36" rx="18"/><text x="260" y="33">“Checkout returns 502 errors”</text></g>
+          <g class="n"><rect x="186" y="72" width="148" height="36" rx="9"/><text x="260" y="95">Triage · list containers</text></g>
+          <g class="n n--lead"><rect x="176" y="134" width="168" height="36" rx="9"/><text x="260" y="157">Lead · plan hypotheses</text></g>
+
+          <g class="n n--inv i1"><rect x="22" y="212" width="140" height="40" rx="9"/><text x="92" y="229">Investigator H1</text><text class="sub" x="92" y="244">logs · state</text></g>
+          <g class="n n--inv i2"><rect x="190" y="212" width="140" height="40" rx="9"/><text x="260" y="229">Investigator H2</text><text class="sub" x="260" y="244">metrics · events</text></g>
+          <g class="n n--inv i3"><rect x="358" y="212" width="140" height="40" rx="9"/><text x="428" y="229">Investigator H3</text><text class="sub" x="428" y="244">stats · history</text></g>
+
+          <g class="n n--lead"><rect x="176" y="296" width="168" height="36" rx="9"/><text x="260" y="319">Lead · weigh, report</text></g>
+          <g class="n n--guard"><rect x="176" y="358" width="168" height="40" rx="9"/><text x="260" y="375">Guardrails</text><text class="sub" x="260" y="390">evidence checked</text></g>
+          <g class="n n--side"><rect x="30" y="360" width="110" height="36" rx="9"/><text x="85" y="383">Reviewer</text></g>
+          <g class="n n--side"><rect x="380" y="360" width="118" height="36" rx="9"/><text x="439" y="383">Human approval</text></g>
+          <g class="n n--out"><rect x="160" y="424" width="200" height="36" rx="18"/><text x="260" y="447">Root cause: redis · fix verified</text></g>
+        </g>
+      </svg>
+    </figure>
+  </div>
+
+  <div class="wrap">
+    <dl class="proof reveal">
+      <div><dt>7 / 7</dt><dd>real injected faults traced to the right container</dd></div>
+      <div><dt>11 / 11</dt><dd>adversarial cases passed without a wrong answer</dd></div>
+      <div><dt>92%</dt><dd>root cause and category correct, against 42% for a non-LLM baseline</dd></div>
+      <div><dt>68</dt><dd>automated tests, run in CI on Linux and Windows</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ================= SHERLOG ================= -->
+<section id="sherlog" class="sec">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <p class="eyebrow">01 · Flagship project</p>
+      <h2>Sherlog, an agentic incident investigator</h2>
+      <p class="sec__sub">
+        When an application breaks, the service showing the error is often not the one that caused it.
+        Sherlog reads the logs, states, and metrics of real, running Docker containers, names the container
+        where the problem starts, shows its evidence, and proposes a fix. Nothing is changed without approval.
+      </p>
+    </header>
+
+    <div class="shot reveal">
+      <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>sherlog serve · 127.0.0.1:8000</span></div>
+      <img src="assets/img/sherlog-diagnosis.png" width="1400" height="958" loading="lazy"
+           alt="Sherlog after an investigation: three hypotheses tested in parallel, Redis identified as the root cause, and the fix verified">
+    </div>
+
+    <div class="split">
+      <div class="reveal">
+        <h3 class="h3">How an investigation runs</h3>
+        <ol class="steps">
+          <li><b>Triage</b> lists the containers without spending a model call.</li>
+          <li><b>A lead agent</b> proposes competing hypotheses, each naming a suspect and what would confirm or refute it.</li>
+          <li><b>Investigators</b> test one hypothesis each, in parallel, with their own tool budget.</li>
+          <li><b>The lead</b> weighs the findings and submits a structured report.</li>
+          <li><b>Guardrails</b> check the report against the tool calls that were really made.</li>
+          <li><b>A reviewer</b> tries to disprove the report and can send it back once.</li>
+          <li><b>A human</b> approves or rejects the action, and a verify step confirms the fix worked.</li>
+        </ol>
+      </div>
+
+      <div class="reveal">
+        <h3 class="h3">Engineering decisions that matter</h3>
+        <ul class="facts">
+          <li><b>Evidence guardrails.</b> A report is rejected if it blames a container nobody inspected or cites a tool nobody called. After three rejections the run ends with no report.</li>
+          <li><b>Honest about “nothing wrong”.</b> If nothing shows the described problem, the answer is “Problem not found”, with no container blamed and no action proposed.</li>
+          <li><b>Read-only tools over MCP.</b> Logs, state, resource usage, events, and Prometheus metric history, with secrets redacted before the model sees them.</li>
+          <li><b>Human in the loop.</b> The one action it can take is restarting a container, and only after approval. A paused run survives a server restart.</li>
+          <li><b>Code fixes.</b> A fix agent reads the repository and proposes a minimal diff, delivered to a branch or a draft pull request.</li>
+          <li><b>Model flexibility.</b> Runs on Gemini, Groq, or a local model through Ollama.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="results reveal">
+      <div class="results__head">
+        <h3 class="h3">Measured, not claimed</h3>
+        <p>Scored on real injected faults, a simulated benchmark, and trick cases built to provoke a wrong answer. Every run is saved in the repository.</p>
+      </div>
+      <div class="tablewrap">
+        <table class="tbl">
+          <thead><tr><th>Evaluation</th><th>What it tests</th><th>Single agent</th><th>Agent team</th></tr></thead>
+          <tbody>
+            <tr><td>Real faults</td><td>One real fault injected into a running demo shop</td><td><b>7 / 7</b> right container</td><td><b>6 / 6</b> right container</td></tr>
+            <tr><td>Trick cases</td><td>Healthy systems, misleading reports, recovered problems</td><td><b>11 / 11</b></td><td><b>11 / 11</b></td></tr>
+            <tr><td>Simulated benchmark</td><td>Root cause service and category across 12 incidents</td><td><b>92%</b> (11 / 12)</td><td><b>83%</b> (10 / 12)</td></tr>
+            <tr><td>Non-LLM baseline</td><td>Dependency-graph heuristic on the same benchmark</td><td colspan="2">42% (15 / 36 over three seeds)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="results__note">The benchmark also showed that the agent team does not measurably beat the single agent and that runbook retrieval did not help. Both findings are documented in the repository, because an evaluation is only useful if it can tell you something you did not want to hear.</p>
+    </div>
+
+    <div class="shot shot--sm reveal">
+      <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>evaluations</span></div>
+      <img src="assets/img/sherlog-evaluations.png" width="1400" height="817" loading="lazy"
+           alt="The Sherlog evaluations page listing saved runs and their scores">
+    </div>
+
+    <div class="row-end reveal">
+      <ul class="tags">
+        <li>Python</li><li>LangGraph</li><li>LangChain</li><li>MCP</li><li>FastAPI</li><li>Server-sent events</li>
+        <li>SQLite checkpoints</li><li>Docker</li><li>Prometheus</li><li>Langfuse</li><li>pytest</li><li>GitHub Actions</li>
+      </ul>
+      <a class="btn btn--ink" href="https://github.com/NikhilBansal28/Sherlog-Agentic-Incident-Investigator" target="_blank" rel="noopener">Open the repository</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHAT I BUILD ================= -->
+<section id="build" class="sec sec--tint">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <p class="eyebrow">02 · Capabilities</p>
+      <h2>What I build</h2>
+      <p class="sec__sub">The pieces a Generative AI system needs before it can be trusted with real work.</p>
+    </header>
+
+    <div class="cards">
+      <article class="cap reveal">
+        <span class="cap__n">01</span>
+        <h3>Agent orchestration</h3>
+        <p>State machines in LangGraph: planning, parallel fan-out with <code>Send</code>, joins, review loops, and runs that degrade instead of failing when one agent errors.</p>
+      </article>
+      <article class="cap reveal">
+        <span class="cap__n">02</span>
+        <h3>Tool use over MCP</h3>
+        <p>Tool servers on the Model Context Protocol, with tool budgets, compact outputs sized for a model's context, and secrets redacted at the boundary.</p>
+      </article>
+      <article class="cap reveal">
+        <span class="cap__n">03</span>
+        <h3>Guardrails</h3>
+        <p>Structured output checked against what actually happened: every claim has to trace back to a real tool call, or the report is rejected.</p>
+      </article>
+      <article class="cap reveal">
+        <span class="cap__n">04</span>
+        <h3>Evaluations</h3>
+        <p>Benchmarks with ground truth, a non-LLM baseline, adversarial cases, and tracking of tool calls, tokens, and latency per run.</p>
+      </article>
+      <article class="cap reveal">
+        <span class="cap__n">05</span>
+        <h3>Human in the loop</h3>
+        <p>Approval interrupts before any action, checkpointed to SQLite so a paused run resumes after a restart, followed by verification of the result.</p>
+      </article>
+      <article class="cap reveal">
+        <span class="cap__n">06</span>
+        <h3>Backend and delivery</h3>
+        <p>FastAPI services with streaming responses, PostgreSQL and Redis, Docker packaging, tracing with Langfuse, and CI on every push.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects" class="sec">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <p class="eyebrow">03 · More software</p>
+      <h2>Other things I have built</h2>
+      <p class="sec__sub">Full-stack and desktop projects, each with its source and a full README on GitHub.</p>
+    </header>
+
+    <div class="plist">
+      <a class="proj reveal" href="https://github.com/NikhilBansal28/RealTime-Tracker-Using-NodeJs" target="_blank" rel="noopener">
+        <div>
+          <h3>Real-Time Location Tracker</h3>
+          <p>Every connected device appears live on a shared map. Positions are pushed over WebSockets the moment they change, with markers removed on disconnect and distance computed with the Haversine formula.</p>
+          <ul class="tags"><li>Node.js</li><li>Express</li><li>Socket.IO</li><li>Leaflet</li></ul>
+        </div>
+        <span class="proj__go" aria-hidden="true">↗</span>
+      </a>
+      <a class="proj reveal" href="https://github.com/NikhilBansal28/InvoicePro-By-NikhilBansal" target="_blank" rel="noopener">
+        <div>
+          <h3>InvoicePro</h3>
+          <p>A browser-based invoice generator capturing 16 biller, client, and line-item fields, with automatic tax and total calculation, live preview, and one-click PDF export. Runs fully client-side.</p>
+          <ul class="tags"><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Bootstrap</li><li>html2pdf.js</li></ul>
+        </div>
+        <span class="proj__go" aria-hidden="true">↗</span>
+      </a>
+      <a class="proj reveal" href="https://github.com/NikhilBansal28/Employee-Management-System" target="_blank" rel="noopener">
+        <div>
+          <h3>Employee Performance Evaluation System</h3>
+          <p>A desktop HR application with 8 Swing screens over 3 MySQL tables: login, full CRUD on employee records, searchable and printable listings, and a 360-degree feedback module.</p>
+          <ul class="tags"><li>Java</li><li>Swing</li><li>MySQL</li><li>JDBC</li></ul>
+        </div>
+        <span class="proj__go" aria-hidden="true">↗</span>
+      </a>
+      <a class="proj reveal" href="https://github.com/NikhilBansal28/Hotel-Management-System" target="_blank" rel="noopener">
+        <div>
+          <h3>Hotel Management System</h3>
+          <p>A front-desk desktop application for guest records, room inventory, bookings, and billing, with the bill calculated from stay dates, room type, and meal plan.</p>
+          <ul class="tags"><li>Python</li><li>Tkinter</li><li>MySQL</li></ul>
+        </div>
+        <span class="proj__go" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STACK ================= -->
+<section id="stack" class="sec sec--tint">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <p class="eyebrow">04 · Toolkit</p>
+      <h2>Stack</h2>
+    </header>
+
+    <dl class="stack reveal">
+      <div><dt>Generative AI</dt><dd><span>LangGraph</span><span>LangChain</span><span>Model Context Protocol (MCP)</span><span>Multi-agent systems</span><span>Tool calling</span><span>Structured output</span><span>Prompt engineering</span><span>Guardrails</span><span>LLM evaluation</span></dd></div>
+      <div><dt>Models</dt><dd><span>Gemini</span><span>Groq</span><span>Ollama (local models)</span></dd></div>
+      <div><dt>Languages</dt><dd><span>Python</span><span>Java</span><span>JavaScript</span><span>SQL</span></dd></div>
+      <div><dt>Backend</dt><dd><span>FastAPI</span><span>REST APIs</span><span>Server-sent events</span><span>Node.js</span><span>Express</span><span>WebSockets</span></dd></div>
+      <div><dt>Data</dt><dd><span>PostgreSQL</span><span>MySQL</span><span>Redis</span><span>SQLite</span></dd></div>
+      <div><dt>Tooling</dt><dd><span>Docker</span><span>Git</span><span>GitHub Actions</span><span>pytest</span><span>Prometheus</span><span>Langfuse</span><span>Azure DevOps</span><span>Postman</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section id="experience" class="sec">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <p class="eyebrow">05 · Background</p>
+      <h2>Experience</h2>
+    </header>
+
+    <div class="xp">
+      <article class="xp__main reveal">
+        <div class="xp__top">
+          <div>
+            <h3>Software Engineer</h3>
+            <p class="xp__org">Ethara AI · Gurugram, Haryana</p>
+          </div>
+          <p class="xp__date">Feb 2025 – Present</p>
+        </div>
+        <ul class="bul">
+          <li>Built internal FastAPI services on PostgreSQL and Redis that automate task routing, result storage, and throughput tracking, removing manual coordination from the pipeline.</li>
+          <li>Engineered 400+ multi-step command-line tasks with task-specific test suites for testing autonomous terminal agents, at 20+ per week.</li>
+          <li>Tested autonomous AI agents on long-horizon software engineering tasks, checking tool use, planning, error recovery after failed actions, and verifiable task completion.</li>
+          <li>Stress-tested large language models with adversarial and edge-case prompts that expose hallucinated APIs, silent logic errors, and unverified assumptions.</li>
+          <li>Reviewed model-generated patches against real repository issues in Python, JavaScript, and other languages for implementation correctness.</li>
+        </ul>
+      </article>
+
+      <aside class="xp__side">
+        <article class="mini reveal">
+          <h3>Education</h3>
+          <p class="mini__t">B.Tech, Computer Science &amp; Engineering</p>
+          <p>Noida Institute of Engineering and Technology</p>
+          <p>2021 – 2025 · CGPA 8.3 / 10</p>
+        </article>
+        <article class="mini reveal">
+          <h3>Certifications</h3>
+          <p class="mini__t">Microsoft Certified: Azure AI Engineer Associate</p>
+          <p class="mini__t">Microsoft Certified: Azure AI Fundamentals</p>
+          <p>Cloud Computing, NPTEL</p>
+        </article>
+        <article class="mini reveal">
+          <h3>Problem solving</h3>
+          <p class="mini__t">250+ LeetCode problems</p>
+          <p>Data structures and algorithms</p>
+        </article>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="sec sec--cta">
+  <div class="wrap cta reveal">
+    <p class="eyebrow">06 · Contact</p>
+    <h2>Building something with LLMs or agents?</h2>
+    <p class="sec__sub">I'm open to remote Generative AI and software engineering work across US and EU time zones. Email is the fastest way to reach me.</p>
+    <div class="hero__cta">
+      <a class="btn btn--accent" href="mailto:er.nikhilbansal21@gmail.com">er.nikhilbansal21@gmail.com</a>
+      <a class="btn btn--line" href="https://www.linkedin.com/in/nikhilbansal28/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn--line" href="https://github.com/NikhilBansal28" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <p>© <span id="year">2026</span> Nikhil Bansal</p>
+    <p>AI Engineer · Generative AI · Agentic Systems</p>
+  </div>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
