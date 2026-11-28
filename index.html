@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nikhil Bansal | AI Engineer, Generative AI and Agentic Systems</title>
-<meta name="description" content="Software Engineer building Generative AI and agentic systems: multi-agent workflows with LangGraph, tool use over MCP, guardrails, evaluations, and the FastAPI services behind them.">
+<meta name="description" content="Software Engineer building Generative AI and agentic systems: multi-agent workflows with LangGraph, streaming voice agents, tool use over MCP, guardrails, evaluations, and the FastAPI services behind them.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nikhilbansal28.github.io/ai/">
 <meta property="og:title" content="Nikhil Bansal | AI Engineer, Generative AI and Agentic Systems">
@@ -34,6 +34,7 @@
     </a>
     <nav class="nav__links" id="navLinks" aria-label="Sections">
       <a href="#sherlog">Sherlog</a>
+      <a href="#deskbell">Deskbell</a>
       <a href="#build">What I build</a>
       <a href="#projects">Projects</a>
       <a href="#stack">Stack</a>
@@ -64,8 +65,8 @@
       <h1 class="hero__title reveal">I build AI agents that plan, use tools, and <em>prove</em> their answers.</h1>
       <p class="hero__lede reveal">
         I'm Nikhil Bansal, a software engineer working on Generative AI. I design multi-agent workflows with
-        LangGraph, give them tools over the Model Context Protocol, hold their output to evidence with
-        guardrails, and measure whether they actually work.
+        LangGraph and real-time voice agents with Pipecat, give them tools over the Model Context Protocol,
+        hold their output to evidence with guardrails, and measure whether they actually work.
       </p>
       <div class="hero__cta reveal">
         <a class="btn btn--accent" href="#sherlog">See the flagship project</a>
@@ -210,11 +211,94 @@
   </div>
 </section>
 
-<!-- ================= WHAT I BUILD ================= -->
-<section id="build" class="sec sec--tint">
+<!-- ================= DESKBELL ================= -->
+<section id="deskbell" class="sec sec--tint">
   <div class="wrap">
     <header class="sec__head reveal">
-      <p class="eyebrow">02 · Capabilities</p>
+      <p class="eyebrow">02 · Voice AI project</p>
+      <h2>Deskbell, a streaming voice AI front desk</h2>
+      <p class="sec__sub">
+        A small clinic's phone is answered only when someone is free and the desk is open. Deskbell picks up
+        every call: a patient talks from the browser the way they would on the phone, and an AI receptionist
+        answers questions and books, moves, and cancels appointments in a real appointment book. The clinic
+        gets a dashboard of every call and who needs ringing back.
+      </p>
+    </header>
+
+    <div class="shot reveal">
+      <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>deskbell · localhost:7860</span></div>
+      <img src="assets/img/deskbell-live-call.png" width="1980" height="1506" loading="lazy"
+           alt="A Deskbell call in progress: the speaking orb, the live transcript with each tool action, and a stamped appointment slip">
+    </div>
+
+    <div class="split">
+      <div class="reveal">
+        <h3 class="h3">How a call runs</h3>
+        <ol class="steps">
+          <li><b>The browser</b> streams microphone audio to the server over WebRTC and plays the reply.</li>
+          <li><b>Turn detection</b> decides when the caller has finished, and stops the receptionist when the caller interrupts.</li>
+          <li><b>Speech to text</b> transcribes the turn with Whisper large v3 turbo on Groq.</li>
+          <li><b>The model</b>, Gemini Flash Lite, either replies or calls one of eight clinic tools.</li>
+          <li><b>A tool</b> validates the request against the clinic's rules, then reads or writes the appointment book.</li>
+          <li><b>Text to speech</b> speaks the reply sentence by sentence with Piper, running locally.</li>
+          <li><b>Every turn, action, and timing</b> is logged, and the dashboard reads from that log.</li>
+        </ol>
+      </div>
+
+      <div class="reveal">
+        <h3 class="h3">Engineering decisions that matter</h3>
+        <ul class="facts">
+          <li><b>Books through tools, not guesses.</b> Availability and bookings only ever come from tools backed by the appointment book. The model never states a time it did not get from a tool.</li>
+          <li><b>Rules enforced in code.</b> Clinic hours, closures, past dates, the booking window, and phone numbers are validated in each tool, and a unique index makes a double booking impossible even if two calls race for a slot.</li>
+          <li><b>Confirm before saving.</b> The receptionist reads the doctor, date, time, name, and number back, and books only after a yes.</li>
+          <li><b>Knows its limits.</b> No medical advice, emergencies go to the emergency number, and anything it cannot handle is handed to staff with the reason.</li>
+          <li><b>Latency measured per turn.</b> Each reply's delay is broken down by endpointing, transcription, model, and speech, and shown on the dashboard.</li>
+          <li><b>Privacy masking.</b> Names and phone numbers are masked across the dashboard, including inside transcripts and tool calls.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="results reveal">
+      <div class="results__head">
+        <h3 class="h3">Measured in development testing</h3>
+        <p>Recorded on one laptop with no GPU, on free API tiers. These are first readings from the test log, not a benchmark.</p>
+      </div>
+      <div class="tablewrap">
+        <table class="tbl">
+          <thead><tr><th>Measure</th><th>What it covers</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>Speech to text</td><td>Median time to transcript, 10 turns</td><td><b>0.65 s</b></td></tr>
+            <tr><td>Model, first token</td><td>Median over 21 requests</td><td><b>0.79 s</b></td></tr>
+            <tr><td>Text to speech, first audio</td><td>Median over 18 sentences</td><td><b>0.09 s</b></td></tr>
+            <tr><td>Booking completion</td><td>Test calls that asked for a slot and ended in a booking</td><td><b>8 of 9</b></td></tr>
+            <tr><td>Automated tests</td><td>Booking rules and dashboard figures, no API key or network needed</td><td><b>31</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="results__note">Getting the voice to feel live took real debugging: moving transcription off a CPU-bound local model cut it from 4 to 14 seconds per turn to 0.65, and fixing Windows power throttling took first audio from 1.6 seconds to 0.09. Each fix is written up in the repository.</p>
+    </div>
+
+    <div class="shot shot--sm reveal">
+      <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>clinic dashboard</span></div>
+      <img src="assets/img/deskbell-dashboard.png" width="1980" height="2355" loading="lazy"
+           alt="The Deskbell clinic dashboard: calls answered, appointments booked, callers to ring back, and the appointment book">
+    </div>
+
+    <div class="row-end reveal">
+      <ul class="tags">
+        <li>Python</li><li>Pipecat</li><li>WebRTC</li><li>Gemini</li><li>Whisper on Groq</li><li>Piper TTS</li>
+        <li>Tool calling</li><li>FastAPI</li><li>SQLite</li><li>Vite</li><li>pytest</li>
+      </ul>
+      <a class="btn btn--ink" href="https://github.com/NikhilBansal28/Deskbell-Streaming-Voice-AI-Agent" target="_blank" rel="noopener">Open the repository</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHAT I BUILD ================= -->
+<section id="build" class="sec">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <p class="eyebrow">03 · Capabilities</p>
       <h2>What I build</h2>
       <p class="sec__sub">The pieces a Generative AI system needs before it can be trusted with real work.</p>
     </header>
@@ -255,10 +339,10 @@
 </section>
 
 <!-- ================= PROJECTS ================= -->
-<section id="projects" class="sec">
+<section id="projects" class="sec sec--tint">
   <div class="wrap">
     <header class="sec__head reveal">
-      <p class="eyebrow">03 · More software</p>
+      <p class="eyebrow">04 · More software</p>
       <h2>Other things I have built</h2>
       <p class="sec__sub">Full-stack and desktop projects, each with its source and a full README on GitHub.</p>
     </header>
@@ -301,18 +385,18 @@
 </section>
 
 <!-- ================= STACK ================= -->
-<section id="stack" class="sec sec--tint">
+<section id="stack" class="sec">
   <div class="wrap">
     <header class="sec__head reveal">
-      <p class="eyebrow">04 · Toolkit</p>
+      <p class="eyebrow">05 · Toolkit</p>
       <h2>Stack</h2>
     </header>
 
     <dl class="stack reveal">
-      <div><dt>Generative AI</dt><dd><span>LangGraph</span><span>LangChain</span><span>Model Context Protocol (MCP)</span><span>Multi-agent systems</span><span>Tool calling</span><span>Structured output</span><span>Prompt engineering</span><span>Guardrails</span><span>LLM evaluation</span></dd></div>
+      <div><dt>Generative AI</dt><dd><span>LangGraph</span><span>LangChain</span><span>Model Context Protocol (MCP)</span><span>Multi-agent systems</span><span>Tool calling</span><span>Structured output</span><span>Prompt engineering</span><span>Guardrails</span><span>LLM evaluation</span><span>Voice agents (Pipecat)</span><span>Speech to text (Whisper)</span><span>Text to speech (Piper)</span></dd></div>
       <div><dt>Models</dt><dd><span>Gemini</span><span>Groq</span><span>Ollama (local models)</span></dd></div>
       <div><dt>Languages</dt><dd><span>Python</span><span>Java</span><span>JavaScript</span><span>SQL</span></dd></div>
-      <div><dt>Backend</dt><dd><span>FastAPI</span><span>REST APIs</span><span>Server-sent events</span><span>Node.js</span><span>Express</span><span>WebSockets</span></dd></div>
+      <div><dt>Backend</dt><dd><span>FastAPI</span><span>REST APIs</span><span>Server-sent events</span><span>Node.js</span><span>Express</span><span>WebSockets</span><span>WebRTC</span></dd></div>
       <div><dt>Data</dt><dd><span>PostgreSQL</span><span>MySQL</span><span>Redis</span><span>SQLite</span></dd></div>
       <div><dt>Tooling</dt><dd><span>Docker</span><span>Git</span><span>GitHub Actions</span><span>pytest</span><span>Prometheus</span><span>Langfuse</span><span>Azure DevOps</span><span>Postman</span></dd></div>
     </dl>
@@ -320,10 +404,10 @@
 </section>
 
 <!-- ================= EXPERIENCE ================= -->
-<section id="experience" class="sec">
+<section id="experience" class="sec sec--tint">
   <div class="wrap">
     <header class="sec__head reveal">
-      <p class="eyebrow">05 · Background</p>
+      <p class="eyebrow">06 · Background</p>
       <h2>Experience</h2>
     </header>
 
@@ -371,7 +455,7 @@
 <!-- ================= CONTACT ================= -->
 <section id="contact" class="sec sec--cta">
   <div class="wrap cta reveal">
-    <p class="eyebrow">06 · Contact</p>
+    <p class="eyebrow">07 · Contact</p>
     <h2>Building something with LLMs or agents?</h2>
     <p class="sec__sub">I'm open to remote Generative AI and software engineering work across US and EU time zones. Email is the fastest way to reach me.</p>
     <div class="hero__cta">

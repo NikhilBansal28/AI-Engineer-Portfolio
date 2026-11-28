@@ -2,7 +2,7 @@
 
 Live site: https://nikhilbansal28.github.io/ai/
 
-A single-page portfolio focused on Generative AI and agentic systems, led by [Sherlog](https://github.com/NikhilBansal28/Sherlog-Agentic-Incident-Investigator), a multi-agent incident investigator.
+A single-page portfolio focused on Generative AI and agentic systems, led by [Sherlog](https://github.com/NikhilBansal28/Sherlog-Agentic-Incident-Investigator), a multi-agent incident investigator, and [Deskbell](https://github.com/NikhilBansal28/Deskbell-Streaming-Voice-AI-Agent), a streaming voice AI front desk.
 
 ## Built with
 
@@ -28,4 +28,4 @@ python -m http.server 8000
 
 - Light is the default theme; the toggle in the navigation switches to dark and remembers the choice.
 - The agent diagram in the hero is inline SVG, animated with CSS, and respects `prefers-reduced-motion`.
-- Every figure on the page comes from the evaluation results saved in the Sherlog repository.
+- Every figure on the page comes from the results saved in the Sherlog and Deskbell repositories.
